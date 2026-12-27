@@ -44,7 +44,7 @@ function admin_workspace_navigation(string $active): void
             <a class="resource-link" href="/php/admin/media/index.php#ministries">Ministries</a>
             <a class="resource-link" href="/php/admin/announcements/index.php?category=youth">Youth announcements</a>
             <a class="resource-link" href="/php/admin/stream/index.php">Livestream</a>
-            <?php if(admin_has_role('pastor','admin','media')): ?><a class="resource-link" href="/php/admin/features/index.php">Featured pages</a><?php endif; ?>
+            <?php if(admin_has_role('pastor','admin','media')): ?><a class="resource-link" href="/php/admin/features/index.php">Features (on/off)</a><?php endif; ?>
             <a class="resource-link" href="/php/admin/youth-albums/index.php">Photos &amp; galleries</a>
         </div>
     </section>

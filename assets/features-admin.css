@@ -1,0 +1,19 @@
+/* Admin › Features: compact on/off switches. Square shapes, slightly rounded. */
+.fx-card{gap:14px}
+.fx-card h3{margin:0}
+.fx-sub{margin:4px 0 0;color:var(--admin-muted)}
+.fx-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fx-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px}
+.fx-row.is-on{border-color:#2E7D32;background:rgba(46,125,50,.10)}
+.fx-info{flex:1 1 260px;min-width:0}
+.fx-name{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.fx-state{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.12)}
+.fx-row.is-on .fx-state{background:#2E7D32;color:#fff}
+.fx-info p{margin:4px 0 6px;color:var(--admin-muted)}
+.fx-links{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem}
+.fx-switch{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:4px !important;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.fx-switch:hover{border-color:#2E7D32}
+.fx-track{position:relative;width:44px;height:24px;border-radius:4px;background:rgba(255,255,255,.2);transition:background .2s}
+.fx-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:3px;background:#fff;transition:left .2s}
+.fx-switch[aria-checked=true] .fx-track{background:#2E7D32}
+.fx-switch[aria-checked=true] .fx-knob{left:23px}

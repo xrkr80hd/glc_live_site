@@ -11,7 +11,7 @@ admin_page_start('Media Management', 'media-management');
         <h3>Website</h3>
         <details class="tool-detail"><summary>Announcements</summary><p>Manage published announcements, dates, and their display order.</p><a class="btn" href="/php/admin/announcements/index.php">Manage announcements</a><a class="btn btn-secondary" href="/php/admin/announcements/new.php">Add announcement</a></details>
         <?php if (admin_has_role('pastor', 'admin', 'media')): ?>
-        <details class="tool-detail"><summary>Featured pages &amp; homepage feature</summary><p>Manage Operation Christmas Child, its page content, sharing graphic, organizers, contact messages, and homepage visibility.</p><a class="btn" href="/php/admin/features/index.php">Edit featured content</a></details>
+        <details class="tool-detail"><summary>Features (on/off)</summary><p>Turn website features like Church Info and Operation Christmas Child on or off, and edit their page content.</p><a class="btn" href="/php/admin/features/index.php">Open Features</a></details>
         <?php endif; ?>
         <details class="tool-detail"><summary>Youth announcements &amp; scripture</summary><p><a class="btn" href="/php/admin/announcements/index.php?category=youth">Manage youth announcements</a></p><p>Edit the scripture displayed on the youth page.</p><a class="btn" href="/php/admin/youth-scripture/index.php">Edit scripture</a></details>
     </section>

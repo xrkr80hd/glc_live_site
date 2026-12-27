@@ -115,3 +115,7 @@
   - QR code `assets/church-info-qr.png` opens `https://www.golibertychurch.com/church-info/`
   - "Church Roster" menu group added in `php/admin/workspace-navigation.php`; `deploy/feature.php` copies the new files and creates the two tables
   - tests: `tests/church_roster_test.php` (isolated `_test` database), existing deploy and planner tests still pass
+- Church Info rework and Features switches (Dec 27, 2026):
+  - `/church-info/` rebuilt as five numbered accordion steps (how it works, household with 2a/2b/2c sub-steps, people with one section per person, note, check and send), mobile-first CSS with nothing wider than the screen, the homepage logo `/assets/lc_logo_new_dark.png`, and a live review of answers before Send
+  - new Admin › Features page (`php/admin/features/index.php`) with on/off switches for Church Info and Operation Christmas Child; the Christmas Child editor moved to `php/admin/features/christmas-child.php`; catalog and switch logic in `php/features.php`; `/api/feature/` now lists every feature that is on and `assets/js/feature.js` shows a homepage banner and menu tab for each
+  - a feature that is off hides its banner, menu tab and page; content stays saved. Church Info starts on, Christmas Child keeps its saved state
