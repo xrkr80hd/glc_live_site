@@ -108,3 +108,10 @@
   - updated `.gitignore` to ignore `.env`
   - added `.env.example` with placeholder DB settings and `ADMIN_LOGIN_DISABLED=false`
   - removed `.env` from git tracking while leaving the local file in place for runtime use
+- Added the Church Info page and church roster (Dec 27, 2026; branch `church-info-roster`, not deployed until Trav says push):
+  - public form at `/church-info/` (`church-info/index.php`, `assets/church-info.css`): household name, address, phone, email, up to 12 people (name, cell, email, optional birthday) and notes; CSRF, hidden bot field, 30-second resend wait; nothing about other families is shown
+  - tables `roster_households` and `roster_members` in `database/church_roster.sql`, shared logic in `php/roster.php` (validation, save, duplicate matching by email, phone or family name plus ZIP, merge)
+  - admin roster at `/php/admin/roster/` for pastor and admin roles only: paged list with search and New / Possible duplicates views, add or edit a household, merge a newer update into the existing family, delete, print view, CSV download, QR code page
+  - QR code `assets/church-info-qr.png` opens `https://www.golibertychurch.com/church-info/`
+  - "Church Roster" menu group added in `php/admin/workspace-navigation.php`; `deploy/feature.php` copies the new files and creates the two tables
+  - tests: `tests/church_roster_test.php` (isolated `_test` database), existing deploy and planner tests still pass

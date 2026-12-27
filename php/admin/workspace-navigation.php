@@ -48,6 +48,16 @@ function admin_workspace_navigation(string $active): void
             <a class="resource-link" href="/php/admin/youth-albums/index.php">Photos &amp; galleries</a>
         </div>
     </section>
+    <?php if(admin_has_role('pastor','admin')): ?>
+    <section class="nav-group roster-nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="<?=$active==='roster'?'true':'false'?>"><span>Church Roster</span><span class="nav-group-chevron" aria-hidden="true">⌃</span></button>
+        <div class="nav-group-items">
+            <a class="resource-link <?=$active==='roster'?'active':''?>" href="/php/admin/roster/index.php">Roster</a>
+            <a class="resource-link" href="/php/admin/roster/edit.php">Add household</a>
+            <a class="resource-link" href="/php/admin/roster/qr.php" target="_blank" rel="noopener">Church Info QR code ↗</a>
+        </div>
+    </section>
+    <?php endif; ?>
     <section class="nav-group planner-nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="<?=$isPlanner?'true':'false'?>"><span>Service Planner</span><span class="nav-group-chevron" aria-hidden="true">⌃</span></button>
         <div class="nav-group-items">

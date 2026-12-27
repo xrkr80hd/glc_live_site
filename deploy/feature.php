@@ -75,7 +75,7 @@ add_write('php/admin/layout.php',$layout);
 $ht=is_file($root.'/.htaccess')?file_get_contents($root.'/.htaccess'):'';
 if (!str_contains($ht,'RewriteRule ^operation-christmas-child')) $ht="<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^operation-christmas-child/?$ operation-christmas-child.php [L]\n</IfModule>\n".$ht;
 add_write('.htaccess',$ht);
-foreach (['api/feature/index.php','assets/js/feature.js','assets/occ.css','assets/ui-preferences.css','assets/operation-christmas-child.jpg','assets/operation-christmas-child-share.png','operation-christmas-child.php','php/features.php','php/api/feature.php','php/admin/features/index.php','php/admin/service-planner/access.php','php/admin/workspace-navigation.php','php/admin/media/index.php','php/admin/service-planner/presentation.php','php/admin/service-planner/checklists.php','php/admin/service-planner/foh.php','php/admin/service-planner/guide.php','php/admin/service-planner/service-sheet.php','php/admin/service-planner/model.php','php/admin/service-planner/index.php','php/admin/service-planner/state.php','php/admin/service-planner/default-tasks.json','database/service_planner.sql','assets/admin-workspace.css','assets/js/service-planner.js','assets/js/service-guide.js','php/admin/announcements/index.php','php/admin/announcements/new.php','php/admin/users/index.php','php/admin/users/new.php','php/admin/users/edit.php'] as $path) {
+foreach (['api/feature/index.php','assets/js/feature.js','assets/occ.css','assets/ui-preferences.css','assets/operation-christmas-child.jpg','assets/operation-christmas-child-share.png','operation-christmas-child.php','php/features.php','php/api/feature.php','php/admin/features/index.php','php/admin/service-planner/access.php','php/admin/workspace-navigation.php','php/admin/media/index.php','php/admin/service-planner/presentation.php','php/admin/service-planner/checklists.php','php/admin/service-planner/foh.php','php/admin/service-planner/guide.php','php/admin/service-planner/service-sheet.php','php/admin/service-planner/model.php','php/admin/service-planner/index.php','php/admin/service-planner/state.php','php/admin/service-planner/default-tasks.json','database/service_planner.sql','assets/admin-workspace.css','assets/js/service-planner.js','assets/js/service-guide.js','php/admin/announcements/index.php','php/admin/announcements/new.php','php/admin/users/index.php','php/admin/users/new.php','php/admin/users/edit.php','church-info/index.php','assets/church-info.css','assets/church-info-qr.png','assets/roster-admin.css','php/roster.php','database/church_roster.sql','php/admin/roster/_access.php','php/admin/roster/index.php','php/admin/roster/edit.php','php/admin/roster/action.php','php/admin/roster/print.php','php/admin/roster/export.php','php/admin/roster/qr.php'] as $path) {
  $source=$repo.'/'.$path;
  if (!is_file($source)) throw new RuntimeException('Missing feature file: '.$path);
  add_write($path,file_get_contents($source));
@@ -84,6 +84,7 @@ foreach (['api/feature/index.php','assets/js/feature.js','assets/occ.css','asset
 // planner tables; do not touch user/role/media tables or config.php.
 require_once $root.'/php/config.php';
 require_once $repo.'/php/admin/service-planner/model.php';
+require_once $repo.'/php/roster.php';
 // db() in the legacy web bootstrap exits on connection failures with status 0.
 // A CLI connection with the same host configuration makes cPanel failures explicit.
 $deploymentPort = defined('DB_PORT') && DB_PORT !== '' ? ';port='.DB_PORT : '';
@@ -92,6 +93,7 @@ try {
  $deploymentPdo = new PDO('mysql:host='.DB_HOST.$deploymentPort.';dbname='.DB_NAME.';charset='.$deploymentCharset, DB_USER, DB_PASS,
   [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES=>false]);
  sp_schema($deploymentPdo);
+ roster_schema($deploymentPdo);
 } catch (Throwable $e) {
  fwrite(STDERR, "Deployment stopped: could not connect to the existing database or install planner tables. No live files changed.\n");
  exit(1);
@@ -120,4 +122,4 @@ try {
  }
  throw $e;
 }
-echo "Website feature, Media Management, and Service Planner deployed. Backup: ".$backup."\n";
+echo "Website feature, Media Management, Service Planner, and Church Info roster deployed. Backup: ".$backup."\n";
