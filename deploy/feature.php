@@ -24,8 +24,12 @@ if (!str_contains($index,'/assets/js/feature.js')) $index=str_replace('</body>',
 add_write('index.html',$index);
 foreach (glob($root.'/*.html') as $page) {
  if (basename($page)==='index.html') continue;
- $html=file_get_contents($page);
- if (!str_contains($html,'/assets/js/feature.js') && str_contains($html,'</body>')) add_write(basename($page),str_replace('</body>',"<script src=\"/assets/js/feature.js\"></script>\n</body>",$html));
+ $html=file_get_contents($page);$next=$html;
+ if (!str_contains($next,'/assets/js/feature.js') && str_contains($next,'</body>')) $next=str_replace('</body>',"<script src=\"/assets/js/feature.js\"></script>\n</body>",$next);
+ // Visitors never see the "Return to fallback view" link; the page still returns to the fallback by itself.
+ $next=preg_replace('~[ \t]*<a\b[^>]*>\s*Return to fallback view\s*</a>[ \t]*\R?~i','',$next);
+ $next=preg_replace('~[ \t]*<div class="live-stream-actions">\s*</div>[ \t]*\R?~','',$next);
+ if ($next!==$html) add_write(basename($page),$next);
 }
 $layout=file_get_contents($root.'/php/admin/layout.php');
 foreach (['admin_page_start', 'admin_page_end', 'admin_db_or_setup_page'] as $helper) {
