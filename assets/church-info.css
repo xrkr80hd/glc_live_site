@@ -1,6 +1,7 @@
 /* Church Info page: numbered accordion steps, mobile first.
    Square controls with slightly rounded corners; nothing wider than the screen. */
 /* Same page background as the homepage: .home-shell (#F6F6F2) over the site texture. */
+:root{color-scheme:only light}
 .church-info-page{color:#22312a;overflow-x:hidden}
 .ci-shell{min-height:calc(100vh - 65px);padding:0 0 8px}
 .ci-shell .ci-footer{padding-bottom:18px}

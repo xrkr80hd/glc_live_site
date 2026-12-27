@@ -91,6 +91,7 @@ $site = 'https://www.golibertychurch.com';
 <title>Church Info | Liberty Church</title>
 <meta name="description" content="Update your family's contact details for the Liberty Church roster.">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/ui-preferences.css">
