@@ -84,3 +84,20 @@
 @media (max-width:360px){
   .ci-pair{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Easy reading for older eyes: larger type, darker text, bigger tap targets. */
+.church-info-page .ci-wrap{font-size:18px;line-height:1.55;color:#1d2a24}
+.ci-intro h1{font-size:2.1rem}
+.ci-intro p,.ci-list,.ci-review{font-size:1.05rem;color:#1d2a24}
+.ci-label{font-size:.85rem;color:#1F4D3A}
+.ci-title{font-size:1.2rem}
+.ci-sub,.ci-help,.ci-note,.ci-part-tag{font-size:.95rem;color:#3F4D48}
+.ci-head{min-height:68px}
+.ci-num{flex-basis:36px;height:36px;font-size:1.05rem}
+.ci-part-head{min-height:58px}
+.ci-part-title{font-size:1.05rem}
+.ci-field{font-size:1.02rem;color:#1d2a24}
+.ci-field input,.ci-field textarea{font-size:18px;padding:14px;border:2px solid #8fa596;min-height:54px}
+.ci-btn{min-height:54px;font-size:1.1rem;padding:12px 24px}
+.ci-btn-small{min-height:50px;font-size:1.05rem}
+.ci-footer{font-size:.95rem;color:#3F4D48}
