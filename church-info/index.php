@@ -123,7 +123,8 @@ $site = 'https://www.golibertychurch.com';
   </div>
 </header>
 
-<main class="ci-wrap">
+<main class="home-shell ci-shell">
+<div class="ci-wrap">
 <?php if ($sent): ?>
     <section class="ci-panel ci-done" role="status">
         <p class="ci-label">Church Info</p>
@@ -258,8 +259,9 @@ $site = 'https://www.golibertychurch.com';
         </details>
     </form>
 <?php endif; ?>
-</main>
+</div>
 <footer class="ci-footer">Liberty Church · 100 McKeithen Dr, Alexandria, LA</footer>
+</main>
 <script src="/assets/site.js"></script>
 <script src="/assets/js/feature.js"></script>
 <?php if (!$sent): ?>
